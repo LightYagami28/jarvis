@@ -30,3 +30,26 @@ test("l'indice esclude le cartelle private", async () => {
   expect(await indexVault(db, path.join(dir, 'inesistente'))).toBe(0);
   await db.close();
 });
+
+test('la ricerca tratta i caratteri speciali FTS come testo', async () => {
+  const db = await openDb(path.join(dir, 'data'));
+  await db.remember('nota a-b con "virgolette" e OR segreto');
+  for (const q of ['a-b', '"', 'x" OR "y', '*', 'NEAR(a b)', 'source:terminal', '   ']) {
+    await expect(db.search(q)).resolves.toBeInstanceOf(Array);
+  }
+  expect(await db.search('a-b')).toHaveLength(1);
+  expect(await db.search('zzz" OR text:"nota')).toHaveLength(0);
+  await db.close();
+});
+
+test('indicizza e ricorda sono idempotenti', async () => {
+  const vault = path.join(dir, 'vault');
+  fs.mkdirSync(vault, { recursive: true });
+  fs.writeFileSync(path.join(vault, 'a.md'), 'contenuto');
+  const db = await openDb(path.join(dir, 'data'));
+  await indexVault(db, vault);
+  await indexVault(db, vault);
+  await db.remember('x'); await db.remember('x');
+  expect(await db.count()).toBe(2);
+  await db.close();
+});
