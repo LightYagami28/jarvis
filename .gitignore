@@ -5,3 +5,7 @@ data/*.db
 data/*.db-*
 logs/
 *.log
+.runtime/
+.env.*
+!.env.example
+coverage/

@@ -1,23 +1,66 @@
 # JARVIS
 
-Assistente personale multicanale di Light: memoria locale, indice ricercabile e connettori controllati.
+Assistente personale di Light: memoria locale su SQLite con ricerca full-text, indicizzazione di un vault Obsidian e domande a un modello locale (Ollama), tramite terminale interattivo. Specifica completa in [SPEC.md](SPEC.md).
 
-## Stato
+## Requisiti
 
-Versione iniziale: nucleo SQLite + terminale interattivo. I bot Telegram/Discord, l'indicizzazione del vault e il listener vocale sono moduli successivi dello stesso runtime.
+- Node.js 24 o superiore (testato con 26 LTS) e npm
+- Toolchain C/C++ se `sqlite3` deve compilare il modulo nativo (su Windows: Visual Studio Build Tools)
+- Opzionale: [Ollama](https://ollama.com) per il comando `chiedi`
 
-## Avvio
+## Installazione
 
-```powershell
-npm install
-Copy-Item .env.example .env
-npm run dev
+```bash
+npm ci            # oppure npm install
+cp .env.example .env
 ```
 
-Comandi disponibili nel terminale: `aiuto`, `stato`, `ricorda <testo>`, `cerca <testo>`, `esci`.
+npm 11+ blocca gli script di installazione: `package.json` contiene `allowScripts` per `sqlite3` ed `esbuild`.
 
-## Regole di sicurezza
+## Uso
 
-- Nessun segreto viene salvato nel vault o nel database.
-- Le azioni esterne (email, appuntamenti, messaggi) richiederanno conferma esplicita.
-- L'indice esclude `05 Finanze/` e `06 Privato/`.
+```bash
+npm run dev       # avvio in sviluppo (tsx)
+npm run build && npm start   # build e avvio da dist/
+```
+
+Comandi nel terminale: `aiuto`, `stato`, `indicizza`, `ricorda <testo>`, `cerca <testo>`, `chiedi <testo>`, `esci`.
+
+## Configurazione
+
+Variabili d'ambiente (file `.env`, vedi `.env.example`):
+
+| Variabile | Uso |
+|---|---|
+| `JARVIS_NAME` | nome mostrato nel terminale |
+| `JARVIS_DATA_DIR` | cartella del database SQLite (default `./data`) |
+| `JARVIS_VAULT_PATH` | vault Obsidian da indicizzare |
+| `OLLAMA_URL`, `OLLAMA_MODEL` | endpoint e modello locale |
+| `TELEGRAM_BOT_TOKEN`, `DISCORD_BOT_TOKEN`, `JARVIS_ALLOWED_USERS`, `WAKE_WORD` | riservate ai canali futuri, non ancora usate |
+
+## Test e qualità
+
+```bash
+npm run lint      # tsc --noEmit (strict)
+npm run build
+npm test          # vitest
+npm audit
+```
+
+La CI (`.github/workflows/ci.yml`) esegue gli stessi passi a ogni push su `main` e a ogni PR.
+
+## Deploy
+
+Nessun deploy: è un'applicazione locale. Per eseguirla su un'altra macchina: `npm ci && npm run build && npm start` con il proprio `.env`.
+
+## Sicurezza
+
+Vedi [SECURITY.md](SECURITY.md). Il database e `.env` non vanno mai committati; l'indice esclude `05 Finanze/` e `06 Privato/`.
+
+## Contribuire
+
+Vedi [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licenza
+
+Nessuna licenza pubblica: repository privato, tutti i diritti riservati.
