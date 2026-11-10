@@ -28,7 +28,7 @@ SQLite in `JARVIS_DATA_DIR/jarvis.db`: tabella `memories(id, text, source, creat
 Terminale; HTTP verso Ollama (`OLLAMA_URL`). Variabili: vedi README.
 
 ## Stack (versioni al 2026-10)
-Node.js 26 LTS (richiesto >=24), TypeScript 7.0, tsx 4.23, sqlite3 6.0, sqlite 5.1, dotenv 18, vitest 5.0. CI: actions/checkout 7.0.1, actions/setup-node 7.1.0 (fissate per SHA).
+Node.js 26 LTS (richiesto >=24), TypeScript 7.0, tsx 4.23, node:sqlite (integrato in Node.js), dotenv 18, vitest 5.1. CI: actions/checkout 7.0.1, actions/setup-node 7.1.0 (fissate per SHA).
 
 ## Sicurezza
 Nessun segreto nel database o nel vault; `.env` ignorato da git; cartelle private escluse dall'indice; azioni esterne future solo con conferma esplicita. Vedi SECURITY.md.

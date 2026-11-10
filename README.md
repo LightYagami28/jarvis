@@ -5,7 +5,6 @@ Assistente personale di Light: memoria locale su SQLite con ricerca full-text, i
 ## Requisiti
 
 - Node.js 24 o superiore (testato con 26 LTS) e npm
-- Toolchain C/C++ se `sqlite3` deve compilare il modulo nativo (su Windows: Visual Studio Build Tools)
 - Opzionale: [Ollama](https://ollama.com) per il comando `chiedi`
 
 ## Installazione
@@ -15,7 +14,7 @@ npm ci            # oppure npm install
 cp .env.example .env
 ```
 
-npm 11+ blocca gli script di installazione: `package.json` contiene `allowScripts` per `sqlite3` ed `esbuild`.
+npm 11+ blocca gli script di installazione: `package.json` contiene `allowScripts` per `esbuild`.
 
 ## Uso
 
