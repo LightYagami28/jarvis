@@ -10,13 +10,13 @@ beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jarvis-')); });
 afterEach(() => { fs.rmSync(dir, { recursive: true, force: true }); });
 
 test('ricorda e cerca una memoria', async () => {
-  const db = await openDb(path.join(dir, 'data'));
-  await db.remember('comprare il latte');
-  expect(await db.count()).toBe(1);
-  const rows = await db.search('latte');
+  const db = openDb(path.join(dir, 'data'));
+  db.remember('comprare il latte');
+  expect(db.count()).toBe(1);
+  const rows = db.search('latte');
   expect(rows).toHaveLength(1);
   expect(rows[0]?.source).toBe('terminal');
-  await db.close();
+  db.close();
 });
 
 test("l'indice esclude le cartelle private", async () => {
@@ -25,31 +25,31 @@ test("l'indice esclude le cartelle private", async () => {
     fs.mkdirSync(path.join(vault, sub), { recursive: true });
     fs.writeFileSync(path.join(vault, sub, 'a.md'), 'contenuto');
   }
-  const db = await openDb(path.join(dir, 'data'));
-  expect(await indexVault(db, vault)).toBe(1);
-  expect(await indexVault(db, path.join(dir, 'inesistente'))).toBe(0);
-  await db.close();
+  const db = openDb(path.join(dir, 'data'));
+  expect(indexVault(db, vault)).toBe(1);
+  expect(indexVault(db, path.join(dir, 'inesistente'))).toBe(0);
+  db.close();
 });
 
 test('la ricerca tratta i caratteri speciali FTS come testo', async () => {
-  const db = await openDb(path.join(dir, 'data'));
-  await db.remember('nota a-b con "virgolette" e OR segreto');
+  const db = openDb(path.join(dir, 'data'));
+  db.remember('nota a-b con "virgolette" e OR segreto');
   for (const q of ['a-b', '"', 'x" OR "y', '*', 'NEAR(a b)', 'source:terminal', '   ']) {
-    await expect(db.search(q)).resolves.toBeInstanceOf(Array);
+    expect(db.search(q)).toBeInstanceOf(Array);
   }
-  expect(await db.search('a-b')).toHaveLength(1);
-  expect(await db.search('zzz" OR text:"nota')).toHaveLength(0);
-  await db.close();
+  expect(db.search('a-b')).toHaveLength(1);
+  expect(db.search('zzz" OR text:"nota')).toHaveLength(0);
+  db.close();
 });
 
 test('indicizza e ricorda sono idempotenti', async () => {
   const vault = path.join(dir, 'vault');
   fs.mkdirSync(vault, { recursive: true });
   fs.writeFileSync(path.join(vault, 'a.md'), 'contenuto');
-  const db = await openDb(path.join(dir, 'data'));
-  await indexVault(db, vault);
-  await indexVault(db, vault);
-  await db.remember('x'); await db.remember('x');
-  expect(await db.count()).toBe(2);
-  await db.close();
+  const db = openDb(path.join(dir, 'data'));
+  indexVault(db, vault);
+  indexVault(db, vault);
+  db.remember('x'); db.remember('x');
+  expect(db.count()).toBe(2);
+  db.close();
 });
