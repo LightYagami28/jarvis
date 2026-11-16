@@ -1,0 +1,5 @@
+{
+  "name": "JARVIS",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
+  "postCreateCommand": "npm ci"
+}

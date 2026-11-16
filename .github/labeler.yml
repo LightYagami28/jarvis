@@ -1,0 +1,20 @@
+# Etichette per percorso, applicate da actions/labeler (.github/workflows/labeler.yml).
+documentazione:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+dipendenze:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'package.json'
+          - 'package-lock.json'
+qualità:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'test/**'
+          - 'tsconfig.json'
+sicurezza:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'SECURITY.md'
+          - 'socket.yml'
