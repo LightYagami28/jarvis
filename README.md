@@ -63,3 +63,10 @@ Vedi [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Licenza
 
 Nessuna licenza pubblica: repository privato, tutti i diritti riservati.
+
+
+## Documentazione
+
+- [Indice della documentazione](docs/README.md)
+- [Architettura](ARCHITECTURE.md)
+- [Roadmap](ROADMAP.md)
