@@ -10,6 +10,14 @@ Stato al 2026-11-16. Il piano tecnico è in [SPEC.md](SPEC.md#roadmap).
    obbligatoria per ogni azione esterna.
 5. Listener vocale con parola di attivazione (`WAKE_WORD`).
 
+## Aggiornamento 2026-11-21
+
+- Aggiunti `src/config.ts` (configurazione tipizzata e validata da ambiente, con `ConfigError`) e
+  `src/logger.ts` (logging strutturato JSON con filtro per livello, contesti ereditabili e
+  oscuramento ricorsivo delle chiavi sensibili). Base per i futuri connettori Telegram/Discord.
+- Test Vitest dedicati in `test/config.test.ts` e `test/logger.test.ts`.
+- Verifica: `npm run lint` e `npm test` — entrambi superati (11 test).
+
 ## Fuori ambito
 
 Invio di dati a servizi cloud; azioni esterne senza conferma dell'utente; lettura delle cartelle private
