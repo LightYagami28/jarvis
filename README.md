@@ -1,4 +1,5 @@
 # JARVIS
+![CI](https://github.com/LightYagami28/jarvis/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/github/license/LightYagami28/jarvis) ![Stars](https://img.shields.io/github/stars/LightYagami28/jarvis)
 
 Assistente personale di Light: memoria locale su SQLite con ricerca full-text, indicizzazione di un vault Obsidian e domande a un modello locale (Ollama), tramite terminale interattivo. Specifica completa in [SPEC.md](SPEC.md).
 
