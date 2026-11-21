@@ -1,19 +1,36 @@
-stages:
-  - build
-  - test
-  - deploy
+image: node:26
 
-build:
-  stage: build
+stages:
+  - check
+  - test
+  - build
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+
+before_script:
+  - npm ci
+
+lint:
+  stage: check
   script:
-    - echo "Building..."
+    - npm run lint
+
+audit:
+  stage: check
+  script:
+    - npm audit
 
 test:
   stage: test
   script:
-    - echo "Testing..."
+    - npm test
 
-deploy:
-  stage: deploy
+build:
+  stage: build
   script:
-    - echo "Deploying..."
+    - npm run build
