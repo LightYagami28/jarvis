@@ -45,13 +45,17 @@ export type LogSink = (line: string) => void;
 
 /** Logger minimale con filtro per livello e contesto ereditabile. */
 export class Logger {
+  private readonly minLevel: LogLevel;
+  private readonly sink: LogSink;
   private readonly context: Record<string, unknown>;
 
   constructor(
-    private readonly minLevel: LogLevel = 'info',
-    private readonly sink: LogSink = (line) => console.log(line),
+    minLevel: LogLevel = 'info',
+    sink: LogSink = (line) => console.log(line),
     context: Record<string, unknown> = {},
   ) {
+    this.minLevel = minLevel;
+    this.sink = sink;
     this.context = context;
   }
 
