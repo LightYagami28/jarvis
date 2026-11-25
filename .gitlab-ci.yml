@@ -1,19 +1,17 @@
+# Controlli minimi di jarvis: installazione riproducibile, verifica dei tipi e test.
 stages:
-  - build
-  - test
-  - deploy
+  - verifica
 
-build:
-  stage: build
+verifica:
+  stage: verifica
+  image: node:24-bookworm-slim
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
   script:
-    - echo "Building..."
-
-test:
-  stage: test
-  script:
-    - echo "Testing..."
-
-deploy:
-  stage: deploy
-  script:
-    - echo "Deploying..."
+    - npm ci --cache .npm --prefer-offline
+    - npm run check
+    - npm test
