@@ -12,7 +12,7 @@ roadmap.
 
 ## Stato attuale verificato
 
-Letto dai file il 2026-11-11, ramo `main`. Repo privato, versione 0.1.0, licenza proprietaria
+Letto dai file il 2026-11-11, aggiornato il 2026-12-23, ramo `main`. Repo privato, versione 0.1.0, licenza proprietaria
 (`LICENSE`, tutti i diritti riservati).
 
 | Funzione | Sorgente |
@@ -27,21 +27,18 @@ Versioni lette dai file:
 
 | Componente | Versione | File |
 | --- | --- | --- |
-| Node.js | `engines >=24`, CI su 26 | `package.json`, `ci.yml` |
-| TypeScript | ^7.0.2 | `package.json` |
-| vitest | ^5.1.0 | `package.json` |
-| tsx | ^4.23.15 | `package.json` |
-| @types/node | ^26.6.6 | `package.json` |
+| Node.js | `engines >=26`, CI su 26 | `package.json`, `.nvmrc`, `.gitlab-ci.yml` |
+| TypeScript | ^7.1.2 | `package.json` |
+| vitest | ^5.1.2 | `package.json` |
+| tsx | ^4.23.16 | `package.json` |
+| @types/node | ^26.6.12 | `package.json` |
 | SQLite | `node:sqlite` integrato in Node.js | `src/db.ts` |
 | dotenv | ^18.0.10 | `package.json` |
-| actions/checkout | v7.0.1 (SHA) | `.github/workflows/ci.yml` |
-| actions/setup-node | v7.1.0 (SHA) | `.github/workflows/ci.yml` |
 
-Il codice conta 65 righe in `src` e 55 nei test. `package.json` contiene
-`overrides` (`tar`, `ip-address`, `@tootallnate/once`) e `allowScripts` solo per
-`esbuild`. CI: `npm ci --ignore-scripts`, `npm rebuild esbuild`, lint, build,
-test, `npm audit`. Non c'è un workflow SonarCloud né una
-configurazione di coverage nel repo.
+Il codice conta 233 righe in `src` e 138 nei test. `package.json` contiene
+`allowScripts` solo per `esbuild`. CI GitLab (`.gitlab-ci.yml`, immagine
+`node:26`): `npm ci`, lint, audit, test e build. Non c'è una configurazione
+SonarCloud né di coverage nel repo.
 
 Incongruenze trovate:
 
@@ -110,7 +107,8 @@ Interfacce: terminale; HTTP verso Ollama. Variabili d'ambiente: `JARVIS_NAME`,
 
 - Bot Telegram e Discord e listener vocale non sono implementati.
 - Una nota modificata crea una nuova memoria (nessun aggiornamento in-place).
-- `node:sqlite` richiede Node.js >= 24 (nessun modulo nativo da compilare).
+- `node:sqlite` è integrato in Node.js (nessun modulo nativo da compilare); il
+  progetto richiede Node.js >= 26.
 
 ## Roadmap
 
@@ -137,8 +135,7 @@ Interfacce: terminale; HTTP verso Ollama. Variabili d'ambiente: `JARVIS_NAME`,
 ## Come verificare
 
 ```bash
-npm ci --ignore-scripts
-npm rebuild esbuild
+npm ci
 npm run lint
 npm run build
 npm test
