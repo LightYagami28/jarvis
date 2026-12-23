@@ -1,6 +1,6 @@
 # JARVIS
 
-![Versione](https://img.shields.io/badge/versione-0.1.0-blue) ![Licenza](https://img.shields.io/badge/licenza-proprietaria-red) ![Stars](https://img.shields.io/github/stars/LightYagami28/jarvis)
+![Linguaggio](https://img.shields.io/badge/Linguaggio-TypeScript-3178C6?logo=typescript&logoColor=white) ![Versione](https://img.shields.io/badge/versione-0.1.0-blue) ![Licenza](https://img.shields.io/badge/licenza-proprietaria-red)
 
 Assistente personale di Light: memoria locale su SQLite con ricerca full-text, indicizzazione di un vault Obsidian e domande a un modello locale (Ollama), tramite terminale interattivo. Specifica completa in [SPEC.md](SPEC.md).
 
