@@ -1,11 +1,11 @@
 # JARVIS
-![CI](https://github.com/LightYagami28/jarvis/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/github/license/LightYagami28/jarvis) ![Stars](https://img.shields.io/github/stars/LightYagami28/jarvis)
+![License](https://img.shields.io/github/license/LightYagami28/jarvis) ![Stars](https://img.shields.io/github/stars/LightYagami28/jarvis)
 
 Assistente personale di Light: memoria locale su SQLite con ricerca full-text, indicizzazione di un vault Obsidian e domande a un modello locale (Ollama), tramite terminale interattivo. Specifica completa in [SPEC.md](SPEC.md).
 
 ## Requisiti
 
-- Node.js 24 o superiore (testato con 26 LTS) e npm
+- Node.js 26 o superiore (`engines` in `package.json`, `.nvmrc`) e npm
 - Opzionale: [Ollama](https://ollama.com) per il comando `chiedi`
 
 ## Installazione
@@ -47,7 +47,7 @@ npm test          # vitest
 npm audit
 ```
 
-La CI (`.github/workflows/ci.yml`) esegue gli stessi passi a ogni push su `main` e a ogni PR.
+La CI (`.gitlab-ci.yml`) esegue gli stessi passi a ogni push: installazione, lint, audit, test e build.
 
 ## Deploy
 

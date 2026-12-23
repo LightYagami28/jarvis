@@ -1,7 +1,7 @@
 # Risoluzione dei problemi
 
 ## `node:sqlite` non si trova
-Serve Node.js 24 o superiore (`node --version`). Non ci sono moduli nativi da compilare.
+Serve Node.js 26 o superiore (`node --version`). Non ci sono moduli nativi da compilare.
 
 ## `chiedi` non risponde
 Controlla che Ollama sia avviato e che `OLLAMA_URL` e `OLLAMA_MODEL` in `.env` siano giusti; il
