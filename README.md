@@ -1,11 +1,19 @@
 # JARVIS
-![License](https://img.shields.io/github/license/LightYagami28/jarvis) ![Stars](https://img.shields.io/github/stars/LightYagami28/jarvis)
+
+![Versione](https://img.shields.io/badge/versione-0.1.0-blue) ![Licenza](https://img.shields.io/badge/licenza-proprietaria-red) ![Stars](https://img.shields.io/github/stars/LightYagami28/jarvis)
 
 Assistente personale di Light: memoria locale su SQLite con ricerca full-text, indicizzazione di un vault Obsidian e domande a un modello locale (Ollama), tramite terminale interattivo. Specifica completa in [SPEC.md](SPEC.md).
 
+## Stato attuale
+
+- Versione 0.1.0 (`package.json`): nucleo da terminale con memoria, ricerca, indicizzazione e domande a Ollama.
+- Canali Telegram/Discord e voce non sono ancora implementati: le variabili dedicate sono riservate ([ROADMAP.md](ROADMAP.md)).
+- Repository privato con licenza proprietaria ([LICENSE](LICENSE)).
+- CI su GitLab (`.gitlab-ci.yml`): lint, audit, test e build.
+
 ## Requisiti
 
-- Node.js 26 o superiore (`engines` in `package.json`, `.nvmrc`) e npm
+- Node.js 26 o superiore (vedi `engines` in `package.json` e `.nvmrc`) e npm
 - Opzionale: [Ollama](https://ollama.com) per il comando `chiedi`
 
 ## Installazione
@@ -47,27 +55,33 @@ npm test          # vitest
 npm audit
 ```
 
-La CI (`.gitlab-ci.yml`) esegue gli stessi passi a ogni push: installazione, lint, audit, test e build.
+La CI GitLab (`.gitlab-ci.yml`) esegue gli stessi passi a ogni push: installazione, lint, audit, test e build. Dettagli in [docs/TESTING.md](docs/TESTING.md).
+
+## Architettura
+
+Processo Node.js unico, ESM, TypeScript strict: vedi [ARCHITECTURE.md](ARCHITECTURE.md) e le [decisioni architetturali](docs/adr/).
 
 ## Deploy
 
 Nessun deploy: è un'applicazione locale. Per eseguirla su un'altra macchina: `npm ci && npm run build && npm start` con il proprio `.env`.
 
-## Sicurezza
+## Documentazione
 
-Vedi [SECURITY.md](SECURITY.md). Il database e `.env` non vanno mai committati; l'indice esclude `05 Finanze/` e `06 Privato/`.
+- [Indice della documentazione](docs/README.md)
+- [Domande frequenti](FAQ.md)
+- [Risoluzione dei problemi](TROUBLESHOOTING.md)
+- [Glossario](GLOSSARY.md)
+- [Changelog](CHANGELOG.md)
+- [Roadmap](ROADMAP.md)
 
 ## Contribuire
 
 Vedi [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Sicurezza
+
+Vedi [SECURITY.md](SECURITY.md). Il database e `.env` non vanno mai committati; l'indice esclude `05 Finanze/` e `06 Privato/`.
+
 ## Licenza
 
-Nessuna licenza pubblica: repository privato, tutti i diritti riservati.
-
-
-## Documentazione
-
-- [Indice della documentazione](docs/README.md)
-- [Architettura](ARCHITECTURE.md)
-- [Roadmap](ROADMAP.md)
+Nessuna licenza pubblica: repository privato, tutti i diritti riservati. Vedi [LICENSE](LICENSE).

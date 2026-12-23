@@ -5,7 +5,8 @@ Un assistente personale da terminale: memoria locale su SQLite con ricerca full-
 di un vault Obsidian e domande a un modello locale (Ollama). Vedi [README.md](README.md).
 
 ## Che cosa serve?
-Node.js 26 o superiore e npm. Ollama è facoltativo e serve solo al comando `chiedi`.
+Node.js 26 o superiore (vedi `.nvmrc` e `engines` in `package.json`) e npm. Ollama è facoltativo e
+serve solo al comando `chiedi`.
 
 ```bash
 npm ci
