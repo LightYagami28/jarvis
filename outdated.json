@@ -1,1 +1,9 @@
-{}
+{
+  "typescript": {
+    "current": "6.0.3",
+    "wanted": "6.0.3",
+    "latest": "7.1.2",
+    "dependent": "jarvis",
+    "location": "D:\\repo\\jarvis\\node_modules\\typescript"
+  }
+}
